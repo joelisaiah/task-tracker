@@ -1,0 +1,5 @@
+<div class="page">
+  <h1>Task Tracker</h1>
+  <app-task-form (taskAdded)="taskList.loadTasks()"></app-task-form>
+  <app-task-list #taskList></app-task-list>
+</div>

@@ -1,0 +1,35 @@
+<form (ngSubmit)="submit()" novalidate class="task-form">
+  <div class="form-grid">
+    <div class="left-col">
+      <div class="field">
+        <input [(ngModel)]="title" name="title" placeholder="Title" />
+        <span class="error" *ngIf="errors.title">{{ errors.title }}</span>
+      </div>
+
+      <div class="field row">
+        <label>Due Date</label>
+        <input [(ngModel)]="due_date" name="due_date" type="date" />
+      </div>
+      <span class="error" *ngIf="errors.due_date">{{ errors.due_date }}</span>
+
+      <div class="field row">
+        <label>Priority</label>
+        <select [(ngModel)]="priority" name="priority">
+          <option value="" disabled selected>Select priority</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+      <span class="error" *ngIf="errors.priority">{{ errors.priority }}</span>
+    </div>
+
+    <div class="right-col">
+      <textarea [(ngModel)]="description" name="description" placeholder="Description (optional)"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-row">
+    <button type="submit">Add Task</button>
+  </div>
+</form>

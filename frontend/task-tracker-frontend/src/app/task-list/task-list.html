@@ -1,0 +1,68 @@
+<div class="status-actions-row">
+  <div class="task-status">
+    <h3>Task Status</h3>
+    <p>Pending : {{ pendingCount }} | Done : {{ doneCount }}</p>
+  </div>
+
+  <div class="actions">
+    <h3>Actions</h3>
+    <div class="actions-controls">
+      <input
+        type="text"
+        placeholder="Search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+      />
+      <select [(ngModel)]="statusFilter" (change)="onFilterChange()">
+        <option>All</option>
+        <option>Pending</option>
+        <option>Done</option>
+      </select>
+      <select [(ngModel)]="priorityFilter" (change)="onFilterChange()">
+        <option>All</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<h3>Tasks</h3>
+<div class="task-rows">
+  <div class="task-row" *ngFor="let task of pagedTasks">
+    <div class="task-info">
+      <div class="task-title-line">
+        <strong>{{ task.title }}</strong> [{{ task.priority }}] — due: {{ task.due_date || 'no date' }}
+      </div>
+      <div class="task-desc" *ngIf="task.description">{{ task.description }}</div>
+    </div>
+    <div class="row-actions">
+      <button class="delete-btn" (click)="confirmDelete(task)">Delete</button>
+      <button
+  type="button"
+  class="status-toggle-btn"
+  [class.is-done]="task.is_done"
+  [class.is-not-done]="!task.is_done"
+  (click)="toggleDone(task)"
+>{{ task.is_done ? 'Done' : 'Not Done' }}</button>
+    </div>
+  </div>
+  <div class="no-tasks" *ngIf="pagedTasks.length === 0">No tasks match the current filters.</div>
+</div>
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+</div>
+
+<div class="modal-backdrop" *ngIf="deleteTarget">
+  <div class="modal">
+    <p>Delete "{{ deleteTarget.title }}"? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button (click)="cancelDelete()">Cancel</button>
+      <button class="danger" (click)="deleteConfirmed()">Delete</button>
+    </div>
+  </div>
+</div>

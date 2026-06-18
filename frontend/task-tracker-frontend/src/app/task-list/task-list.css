@@ -1,0 +1,143 @@
+.status-actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin: 0.5rem 0 2rem;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.task-status p {
+  margin: 0;
+}
+
+.actions-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.actions-controls input {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #888;
+  border-radius: 12px;
+  width: 110px;
+}
+
+.actions-controls select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #888;
+  border-radius: 2px;
+}
+
+.task-rows {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  text-align: center;
+  justify-content: center;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-title-line {
+  font-size: 1rem;
+}
+
+.task-desc {
+  color: #333;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+}
+
+.delete-btn {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid #888;
+  border-radius: 2px;
+  background: #f4f4f4;
+}
+
+.status-toggle-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 16px;
+  font-weight: 600;
+  min-width: 90px;
+}
+
+.status-toggle-btn.is-done {
+  border: 2px solid #444;
+  background: #e6e6e6;
+  color: #222;
+}
+
+.status-toggle-btn.is-not-done {
+  border: 1px solid #aaa;
+  background: #f4f4f4;
+  color: #555;
+}
+
+.no-tasks {
+  text-align: center;
+  padding: 1rem;
+  color: #666;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #888;
+  border-radius: 2px;
+  background: #f4f4f4;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  max-width: 320px;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.modal-actions .danger {
+  background: #c0392b;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+}
